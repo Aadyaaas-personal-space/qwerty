@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Clinic UI with AI Chatbox</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <style>
+    :root {
+      --primary: #0d6efd;
+      --primary-dark: #0a58ca;
+      --bg-soft: #f5f9ff;
+      --text-main: #1f2a37;
+      --text-muted: #6b7280;
+      --white: #ffffff;
+      --border: #e5e7eb;
+      --shadow: 0 18px 45px rgba(13, 110, 253, 0.18);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #eef5ff, #f9fcff);
+      color: var(--text-main);
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: var(--primary) !important;
+      font-size: 1.4rem;
+    }
+
+    .nav-link {
+      color: #334155 !important;
+      font-weight: 500;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: 60px 0;
+    }
+
+    .hero-title {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero-text {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin-bottom: 24px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    }
+
+    .hero-img {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 24px;
+      object-fit: cover;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 42px rgba(13, 110, 253, 0.12);
+    }
+
+    .service-icon {
+      width: 72px;
+      height: 72px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #dbeafe, #eff6ff);
+      color: var(--primary);
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    footer {
+      margin-top: 80px;
+      background: #0f172a;
+      color: rgba(255, 255, 255, 0.85);
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    /* Chat Widget */
+    .chat-widget {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9999;
+    }
+
+    .chat-launcher {
+      width: 66px;
+      height: 66px;
+      border: none;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #3b82f6);
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .chat-launcher:hover {
+      transform: scale(1.06);
+      box-shadow: 0 22px 50px rgba(13, 110, 253, 0.28);
+    }
+
+    .chat-window {
+      position: absolute;
+      bottom: 84px;
+      right: 0;
+      width: 380px;
+      max-width: calc(100vw - 24px);
+      height: 600px;
+      max-height: calc(100vh - 110px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(16px) scale(0.96);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: all 0.28s ease;
+    }
+
+    .chat-window.active {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, #0d6efd, #2563eb);
+      color: #fff;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chat-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .chat-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .chat-title-wrap h5 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .chat-title-wrap p {
+      margin: 0;
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .chat-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chat-body {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at top left, rgba(219, 234, 254, 0.65), transparent 28%),
+        linear-gradient(to bottom, #f8fbff, #edf4ff);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .message-row {
+      display: flex;
+      width: 100%;
+    }
+
+    .message-row.user {
+      justify-content: flex-end;
+    }
+
+    .message-row.bot {
+      justify-content: flex-start;
+    }
+
+    .message-bubble {
+      max-width: 82%;
+      padding: 12px 14px;
+      border-radius: 18px;
+      line-height: 1.45;
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .message-row.bot .message-bubble {
+      background: #fff;
+      color: #1f2937;
+      border-top-left-radius: 6px;
+    }
+
+    .message-row.user .message-bubble {
+      background: linear-gradient(135deg, #0d6efd, #2563eb);
+      color: #fff;
+      border-top-right-radius: 6px;
+    }
+
+    .typing {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 12px 14px;
+      background: #fff;
+      border-radius: 18px;
+      border-top-left-radius: 6px;
+      width: fit-content;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .typing span {
+      width: 8px;
+      height: 8px;
+      background: #94a3b8;
+      border-radius: 50%;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+
+    .typing span:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    .typing span:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    .chat-footer {
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.97);
+    }
+
+    .chat-form {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .chat-input-wrap {
+      flex: 1;
+      background: #f8fafc;
+      border: 1px solid #dbe3ef;
+      border-radius: 18px;
+      padding: 10px 12px;
+    }
+
+    .chat-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      resize: none;
+      max-height: 110px;
+      min-height: 24px;
+      font-size: 0.95rem;
+      color: #111827;
+    }
+
+    .chat-send {
+      width: 50px;
+      height: 50px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), #2563eb);
+      color: #fff;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 12px 24px rgba(13, 110, 253, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .chat-send:hover {
+      transform: translateY(-2px);
+    }
+
+    .chat-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      padding-left: 4px;
+    }
+
+    @media (max-width: 991px) {
+      .hero-title {
+        font-size: 2.35rem;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .hero {
+        min-height: auto;
+        padding: 40px 0 30px;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .chat-widget {
+        right: 14px;
+        bottom: 14px;
+      }
+
+      .chat-window {
+        position: fixed;
+        right: 12px;
+        left: 12px;
+        bottom: 12px;
+        width: auto;
+        height: min(78vh, 620px);
+        max-width: none;
+        border-radius: 22px;
+      }
+
+      .chat-launcher {
+        width: 60px;
+        height: 60px;
+        font-size: 22px;
+      }
+
+      .message-bubble {
+        max-width: 88%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .chat-window {
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        height: 82vh;
+        max-height: 82vh;
+        border-radius: 20px;
+      }
+
+      .chat-header {
+        padding: 14px;
+      }
+
+      .chat-body {
+        padding: 12px;
+      }
+
+      .chat-footer {
+        padding: 12px;
+      }
+
+      .chat-launcher {
+        width: 56px;
+        height: 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">ClinicCare</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navMenu"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <div class="hero-card">
+            <h1 class="hero-title">Modern Healthcare with a Smart AI Assistant</h1>
+            <p class="hero-text">
+              Experience a premium clinic website with responsive design, modern layout,
+              trusted care sections, and a real AI-powered chat assistant available from the bottom corner.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <button class="btn btn-primary btn-lg px-4">Book Appointment</button>
+              <button class="btn btn-outline-primary btn-lg px-4">Explore Services</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 text-center">
+          <img
+            class="hero-img"
+            src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80"
+            alt="Hospital"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-user-doctor"></i></div>
+            <h4>Expert Doctors</h4>
+            <p class="mb-0 text-secondary">
+              Qualified specialists and consultants across multiple healthcare services.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-heart-pulse"></i></div>
+            <h4>Advanced Care</h4>
+            <p class="mb-0 text-secondary">
+              Patient-first treatment systems with modern technology and support.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-truck-medical"></i></div>
+            <h4>Emergency Help</h4>
+            <p class="mb-0 text-secondary">
+              Fast emergency response assistance for urgent medical situations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 ClinicCare. All Rights Reserved.
+  </footer>
+
+  <!-- Chat Widget -->
+  <div class="chat-widget">
+    <button class="chat-launcher" id="chatLauncher" aria-label="Open chat">
+      <i class="fas fa-comments"></i>
+    </button>
+
+    <div class="chat-window" id="chatWindow">
+      <div class="chat-header">
+        <div class="chat-header-left">
+          <div class="chat-avatar">
+            <i class="fas fa-robot"></i>
+          </div>
+          <div class="chat-title-wrap">
+            <h5>Clinic AI Assistant</h5>
+            <p>Ask anything</p>
+          </div>
+        </div>
+
+        <button class="chat-close" id="chatClose" aria-label="Close chat">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="chat-body" id="chatBody">
+        <div class="message-row bot">
+          <div class="message-bubble">
+            Hello 👋<br>
+            I’m your AI assistant. Ask me anything about the clinic, appointments, doctors, services, or general questions.
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-footer">
+        <form class="chat-form" id="chatForm">
+          <div class="chat-input-wrap">
+            <textarea
+              id="chatInput"
+              class="chat-input"
+              rows="1"
+              placeholder="Type your message..."
+            ></textarea>
+          </div>
+          <button type="submit" class="chat-send" id="chatSend">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+        <div class="chat-note">Powered by AI backend</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const chatLauncher = document.getElementById("chatLauncher");
+    const chatWindow = document.getElementById("chatWindow");
+    const chatClose = document.getElementById("chatClose");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const chatBody = document.getElementById("chatBody");
+
+    chatLauncher.addEventListener("click", () => {
+      chatWindow.classList.toggle("active");
+      if (chatWindow.classList.contains("active")) {
+        setTimeout(() => chatInput.focus(), 250);
+      }
+    });
+
+    chatClose.addEventListener("click", () => {
+      chatWindow.classList.remove("active");
+    });
+
+    document.addEventListener("click", (e) => {
+      const widget = document.querySelector(".chat-widget");
+      if (!widget.contains(e.target) && window.innerWidth > 767) {
+        chatWindow.classList.remove("active");
+      }
+    });
+
+    chatInput.addEventListener("input", () => {
+      chatInput.style.height = "24px";
+      chatInput.style.height = Math.min(chatInput.scrollHeight, 110) + "px";
+    });
+
+    function addMessage(role, text) {
+      const row = document.createElement("div");
+      row.className = `message-row ${role}`;
+
+      const bubble = document.createElement("div");
+      bubble.className = "message-bubble";
+      bubble.textContent = text;
+
+      row.appendChild(bubble);
+      chatBody.appendChild(row);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function addTyping() {
+      const wrapper = document.createElement("div");
+      wrapper.className = "message-row bot";
+      wrapper.id = "typingRow";
+
+      const typing = document.createElement("div");
+      typing.className = "typing";
+      typing.innerHTML = "<span></span><span></span><span></span>";
+
+      wrapper.appendChild(typing);
+      chatBody.appendChild(wrapper);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function removeTyping() {
+      const typingRow = document.getElementById("typingRow");
+      if (typingRow) typingRow.remove();
+    }
+
+    async function sendMessage(message) {
+      addMessage("user", message);
+      addTyping();
+
+      try {
+        const response = await fetch("http://localhost:3000/chat", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ message })
+        });
+
+        const data = await response.json();
+        removeTyping();
+
+        if (data.reply) {
+          addMessage("bot", data.reply);
+        } else {
+          addMessage("bot", "Sorry, I could not understand the response.");
+        }
+      } catch (error) {
+        removeTyping();
+        addMessage(
+          "bot",
+          "Unable to connect to AI server. Please check backend connection."
+        );
+      }
+    }
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const message = chatInput.value.trim();
+      if (!message) return;
+
+      chatInput.value = "";
+      chatInput.style.height = "24px";
+
+      await sendMessage(message);
+    });
+
+    chatInput.addEventListener("keydown", async (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        chatForm.dispatchEvent(new Event("submit"));
+      }
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

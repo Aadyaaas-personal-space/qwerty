@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare Clinic | About</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #0d6efd;
+      --secondary: #00b4d8;
+      --dark: #0f172a;
+      --light-bg: #f8fbff;
+      --text: #334155;
+    }
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #f4faff, #ffffff, #eef7ff);
+      color: var(--text);
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: var(--dark) !important;
+    }
+
+    .nav-link {
+      color: var(--dark) !important;
+      font-weight: 500;
+    }
+
+    .page-banner {
+      padding: 100px 0 70px;
+      background:
+        radial-gradient(circle at top left, rgba(13,110,253,0.12), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(0,180,216,0.12), transparent 30%);
+      text-align: center;
+    }
+
+    .page-banner h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .page-banner p {
+      color: #64748b;
+      max-width: 700px;
+      margin: 15px auto 0;
+    }
+
+    .glass-box {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.4);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+    }
+
+    .section-title {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+
+    .feature-card {
+      padding: 24px;
+      border-radius: 22px;
+      background: white;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+      transition: 0.3s;
+      height: 100%;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 35px rgba(13,110,253,0.12);
+    }
+
+    .icon-box {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    .team-card {
+      background: white;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.06);
+      transition: 0.3s;
+      height: 100%;
+    }
+
+    .team-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .team-card img {
+      height: 270px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    footer {
+      background: #0f172a;
+      color: rgba(255,255,255,0.85);
+      margin-top: 80px;
+    }
+
+    .footer-link {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-heart-pulse-fill text-primary me-2"></i>MediCare Clinic
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active fw-bold text-primary" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>About Our Clinic</h1>
+      <p>
+        We are committed to delivering advanced, patient-focused healthcare with integrity,
+        compassion, and excellence in every interaction.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="glass-box p-4 p-lg-5">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1200&auto=format&fit=crop"
+                 class="img-fluid rounded-4"
+                 alt="About Clinic">
+          </div>
+          <div class="col-lg-6">
+            <h2 class="section-title">Who We Are</h2>
+            <p class="text-muted">
+              MediCare Clinic is a modern healthcare center focused on providing exceptional medical support,
+              trusted specialist care, and a comfortable patient experience.
+            </p>
+            <p class="text-muted">
+              Our mission is to combine innovative treatment methods with a human-centered approach,
+              ensuring every patient receives personalized and effective care.
+            </p>
+            <div class="mt-4">
+              <div class="mb-3"><i class="bi bi-check-circle-fill text-primary me-2"></i>Patient-first healthcare philosophy</div>
+              <div class="mb-3"><i class="bi bi-check-circle-fill text-primary me-2"></i>Modern clinical technology</div>
+              <div class="mb-3"><i class="bi bi-check-circle-fill text-primary me-2"></i>Compassionate and expert medical staff</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title">Why Choose Us</h2>
+        <p class="text-muted">A premium care experience built on trust, expertise, and innovation.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="icon-box"><i class="bi bi-person-badge"></i></div>
+            <h4>Qualified Doctors</h4>
+            <p class="text-muted mb-0">
+              Our team includes experienced professionals dedicated to accurate diagnosis and effective treatment.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="icon-box"><i class="bi bi-hospital-fill"></i></div>
+            <h4>Advanced Facilities</h4>
+            <p class="text-muted mb-0">
+              Equipped with modern tools and patient-friendly spaces to ensure comfort and precision.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="icon-box"><i class="bi bi-emoji-smile"></i></div>
+            <h4>Trusted Care</h4>
+            <p class="text-muted mb-0">
+              We build lasting relationships through transparent communication and compassionate support.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title">Meet Our Specialists</h2>
+        <p class="text-muted">A skilled team dedicated to your well-being.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=1200&auto=format&fit=crop" alt="Doctor">
+            <div class="p-4">
+              <h5 class="mb-1">Dr. Sarah Williams</h5>
+              <p class="text-primary mb-2">Cardiologist</p>
+              <p class="text-muted mb-0">Specialized in cardiovascular health and preventive treatments.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=1200&auto=format&fit=crop" alt="Doctor">
+            <div class="p-4">
+              <h5 class="mb-1">Dr. James Carter</h5>
+              <p class="text-primary mb-2">General Physician</p>
+              <p class="text-muted mb-0">Focused on routine health, diagnosis, and personalized patient care.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=1200&auto=format&fit=crop" alt="Doctor">
+            <div class="p-4">
+              <h5 class="mb-1">Dr. Emily Watson</h5>
+              <p class="text-primary mb-2">Pediatrician</p>
+              <p class="text-muted mb-0">Caring for children with warmth, expertise, and attention to detail.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pt-5 pb-4">
+    <div class="container text-center">
+      <h4 class="mb-3">MediCare Clinic</h4>
+      <p class="mb-2">Delivering trusted healthcare with compassion and excellence.</p>
+      <p class="mb-0">© 2026 MediCare Clinic. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
